@@ -1,0 +1,361 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap");
+@import "tailwindcss";
+@import "./styles/animations.css";
+@import "./styles/masks.css";
+
+@theme {
+  --breakpoint-lg: 55rem;
+}
+
+:root {
+  --primary-cta: #f4f2ee;
+  --primary-cta-text: #020206;
+  --secondary-cta: #f0ece6;
+  --secondary-cta-text: #1a1a1a;
+  --background-accent: #2f7bff;
+
+  --background: #020206;
+  --foreground: #f4f2ee;
+  --card: #0c0c12;
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: var(--primary-cta);
+  --primary-foreground: var(--primary-cta-text);
+  --secondary: var(--secondary-cta);
+  --secondary-foreground: var(--secondary-cta-text);
+  --muted: #e8e6e3;
+  --muted-foreground: #8d8b88;
+  --accent: var(--background-accent);
+  --accent-foreground: #ffffff;
+  --deep: #1a1a1a;
+  --deep-foreground: #faf8f5;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #1f1f27;
+  --input: #dfdddb;
+  --ring: var(--primary-cta);
+  --tint-1: #8c8a86;
+  --tint-2: #adaca7;
+  --tint-3: #cecdc9;
+
+  --font-heading: "Instrument Serif", Georgia, Helvetica, Arial, sans-serif;
+  --font-body: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-label: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --heading-weight: 400;
+  --heading-tracking: -0.01em;
+  --heading-leading: 1.08;
+  --text-display: clamp(2.875rem, 2.6429rem + 0.952vw, 3.5rem);
+  --text-h1: clamp(2.875rem, 2.6429rem + 0.952vw, 3.5rem);
+  --text-h2: clamp(2.375rem, 2.1429rem + 0.952vw, 3rem);
+  --text-h3: clamp(1.625rem, 1.5321rem + 0.381vw, 1.875rem);
+  --text-body-lg: 1.125rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-label: 0.875rem;
+  --label-tracking: 0em;
+  --label-case: none;
+
+  --gutter: clamp(1.5rem, -0.729rem + 9.14vw, 7.5rem);
+  --max-w: 1200px;
+  --container: min(100% - 2 * var(--gutter), var(--max-w));
+  --section-space: clamp(4.5rem, 3.9429rem + 2.286vw, 6rem);
+  --gap: clamp(1rem, -0.7179rem + 7.048vw, 5.625rem);
+  --grid-columns: 12;
+
+  --radius: 0.625rem;
+  --radius-card: 0.75rem;
+  --radius-button: 0.625rem;
+  --radius-image: 1rem;
+
+  --ease-out: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-in-out: cubic-bezier(0.52, 0, 0, 1);
+  --dur-fast: 0.3s;
+  --dur-base: 0.7s;
+  --dur-slow: 1.2s;
+  --reveal-distance: 2rem;
+
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-deep: var(--deep);
+  --color-deep-foreground: var(--deep-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-label);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+    outline-color: color-mix(in srgb, var(--color-ring) 30%, transparent);
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-body);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    font-weight: var(--heading-weight);
+    letter-spacing: var(--heading-tracking);
+    line-height: var(--heading-leading);
+  }
+
+  [class*="--font-heading"] {
+    font-weight: var(--heading-weight);
+  }
+}
+
+@layer components {
+  .btn-primary,
+  .btn-secondary {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.625rem 1.125rem;
+    border-radius: var(--radius-button);
+    font-family: var(--font-label);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0;
+    text-align: center;
+    text-transform: var(--label-case);
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      color var(--dur-fast) var(--ease-out),
+      background-color var(--dur-fast) var(--ease-out),
+      box-shadow var(--dur-fast) var(--ease-out);
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--foreground);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 22%, transparent);
+  }
+
+  .btn-secondary:hover,
+  .btn-secondary:focus-visible {
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 60%, transparent);
+  }
+
+  .btn-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-label);
+    font-size: var(--text-label);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: var(--label-tracking);
+    text-transform: var(--label-case);
+    color: var(--foreground);
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    padding-bottom: 0.3rem;
+    transition: background-size var(--dur-base) var(--ease-out);
+  }
+
+  .btn-link:hover {
+    background-size: 100% 1px;
+  }
+
+  [data-button="solid"] .btn-primary {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  [data-button="pill"] .btn-primary,
+  [data-button="pill"] .btn-secondary {
+    border-radius: 999px;
+    padding-inline: 1.75rem;
+  }
+
+  .kit-card {
+    background: var(--card);
+    color: var(--card-foreground);
+    border-radius: var(--radius-card);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 8%, transparent);
+  }
+
+  [data-card="outline"] .kit-card {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 15%, transparent);
+  }
+
+  [data-card="deep"] .kit-card {
+    background: var(--deep);
+    color: var(--deep-foreground);
+  }
+
+  .kit-frost {
+    color: var(--card-foreground);
+    background: color-mix(in srgb, var(--card) 62%, transparent);
+    border-radius: var(--radius-card);
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--foreground) 9%, transparent),
+      inset 0 1px 0 color-mix(in srgb, var(--card) 90%, transparent),
+      0 1.5rem 3rem -1.5rem color-mix(in srgb, var(--foreground) 18%, transparent);
+    backdrop-filter: blur(20px) saturate(1.2);
+    -webkit-backdrop-filter: blur(20px) saturate(1.2);
+  }
+
+  .kit-pattern {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  main:has(> .kit-pattern) {
+    position: relative;
+    isolation: isolate;
+  }
+
+  [data-pattern="crosses"] .kit-pattern {
+    display: block;
+    background-color: color-mix(in srgb, var(--foreground) 22%, transparent);
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M60 54.5v11M54.5 60h11' stroke='black' stroke-width='1'/%3E%3C/svg%3E");
+    mask-size: 7.5rem 7.5rem;
+    mask-repeat: repeat;
+    mask-position: center top;
+  }
+
+  [data-pattern="grid"] .kit-pattern {
+    display: block;
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, var(--foreground) 7%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--foreground) 7%, transparent) 1px, transparent 1px);
+    background-size: 7.5rem 7.5rem;
+    mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%);
+  }
+}
+
+[data-section="footer"] footer > div > :first-child .font-semibold {
+  font-family: var(--font-heading);
+  font-weight: var(--heading-weight) !important;
+  letter-spacing: var(--heading-tracking);
+}
+
+footer[data-section="footer"] > div {
+  width: var(--container);
+  max-width: none;
+  padding-inline: 0;
+}
+
+[data-section="footer"] a.font-semibold {
+  font-weight: 500 !important;
+}
+
+[data-tone="deep"] {
+  --background: var(--deep);
+  --foreground: var(--deep-foreground);
+  --card: color-mix(in srgb, var(--deep-foreground) 8%, var(--deep));
+  --card-foreground: var(--deep-foreground);
+  --primary: var(--deep-foreground);
+  --primary-foreground: var(--deep);
+  --secondary: color-mix(in srgb, var(--deep-foreground) 10%, var(--deep));
+  --secondary-foreground: var(--deep-foreground);
+  --muted: color-mix(in srgb, var(--deep-foreground) 8%, var(--deep));
+  --muted-foreground: color-mix(in srgb, var(--deep-foreground) 62%, var(--deep));
+  --border: color-mix(in srgb, var(--deep-foreground) 16%, var(--deep));
+  --input: color-mix(in srgb, var(--deep-foreground) 30%, var(--deep));
+  --ring: var(--deep-foreground);
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+[data-section][data-tone="deep"] > * {
+  background-color: var(--background);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary,
+  .btn-secondary,
+  .btn-link,
+  .kit-card {
+    transition: none;
+  }
+}
+
+/* Highlight marker text reveal (see kit/MarkerText): hidden until the bars are in place */
+[data-highlight-marker-reveal] {
+  visibility: hidden;
+}
+
+[data-highlight-marker-reveal] .highlight-marker-line {
+  width: auto;
+  display: inline-block !important;
+  /* Extra room below so the bar also covers descenders (y, g, p), pulled back so layout doesn't move */
+  margin: -0.055em 0 -0.205em;
+  padding-bottom: 0.15em;
+}
+
+.highlight-marker-bar {
+  position: absolute;
+  inset: -0.055em 0px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Platinum gradient lettering for the main headings; applied per split line so each line keeps the sheen */
+.text-platinum,
+.text-platinum .highlight-marker-line {
+  background-image: linear-gradient(100deg, #9a9ea5 0%, #f4f4f5 30%, #ffffff 45%, #c9ccd1 62%, #eeeff0 80%, #a3a7ad 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
