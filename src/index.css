@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
 @import "tailwindcss";
 @import "./styles/animations.css";
 @import "./styles/masks.css";
@@ -8,42 +8,42 @@
 }
 
 :root {
-  --primary-cta: #f4f2ee;
-  --primary-cta-text: #020206;
-  --secondary-cta: #f0ece6;
-  --secondary-cta-text: #1a1a1a;
-  --background-accent: #2f7bff;
+  --primary-cta: #1A1A1A;
+  --primary-cta-text: #FFFFFF;
+  --secondary-cta: #F3F4F6;
+  --secondary-cta-text: #1A1A1A;
+  --background-accent: #D9534F;
 
-  --background: #020206;
-  --foreground: #f4f2ee;
-  --card: #0c0c12;
-  --card-foreground: var(--foreground);
-  --popover: var(--card);
-  --popover-foreground: var(--foreground);
+  --background: #FFFFFF;
+  --foreground: #1A1A1A;
+  --card: #F9FAFB;
+  --card-foreground: #1A1A1A;
+  --popover: #FFFFFF;
+  --popover-foreground: #1A1A1A;
   --primary: var(--primary-cta);
   --primary-foreground: var(--primary-cta-text);
   --secondary: var(--secondary-cta);
   --secondary-foreground: var(--secondary-cta-text);
-  --muted: #e8e6e3;
-  --muted-foreground: #8d8b88;
-  --accent: var(--background-accent);
+  --muted: #F3F4F6;
+  --muted-foreground: #6B7280;
+  --accent: #D9534F;
   --accent-foreground: #ffffff;
-  --deep: #1a1a1a;
-  --deep-foreground: #faf8f5;
-  --destructive: #ef4444;
+  --deep: #111111;
+  --deep-foreground: #ffffff;
+  --destructive: #D9534F;
   --destructive-foreground: #ffffff;
-  --border: #1f1f27;
-  --input: #dfdddb;
-  --ring: var(--primary-cta);
-  --tint-1: #8c8a86;
-  --tint-2: #adaca7;
-  --tint-3: #cecdc9;
+  --border: #E5E7EB;
+  --input: #D1D5DB;
+  --ring: #D9534F;
+  --tint-1: #6B7280;
+  --tint-2: #9CA3AF;
+  --tint-3: #E5E7EB;
 
-  --font-heading: "Instrument Serif", Georgia, Helvetica, Arial, sans-serif;
+  --font-heading: "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-body: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-label: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --heading-weight: 400;
-  --heading-tracking: -0.01em;
+  --heading-weight: 700;
+  --heading-tracking: -0.02em;
   --heading-leading: 1.08;
   --text-display: clamp(2.875rem, 2.6429rem + 0.952vw, 3.5rem);
   --text-h1: clamp(2.875rem, 2.6429rem + 0.952vw, 3.5rem);
@@ -64,7 +64,7 @@
   --grid-columns: 12;
 
   --radius: 0.625rem;
-  --radius-card: 0.75rem;
+  --radius-card: 0.875rem;
   --radius-button: 0.625rem;
   --radius-image: 1rem;
 
@@ -74,7 +74,6 @@
   --dur-base: 0.7s;
   --dur-slow: 1.2s;
   --reveal-distance: 2rem;
-
 }
 
 @theme inline {
@@ -160,7 +159,7 @@
     border-radius: var(--radius-button);
     font-family: var(--font-label);
     font-size: 0.9375rem;
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1.2;
     letter-spacing: 0;
     text-align: center;
@@ -264,24 +263,6 @@
     position: relative;
     isolation: isolate;
   }
-
-  [data-pattern="crosses"] .kit-pattern {
-    display: block;
-    background-color: color-mix(in srgb, var(--foreground) 22%, transparent);
-    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M60 54.5v11M54.5 60h11' stroke='black' stroke-width='1'/%3E%3C/svg%3E");
-    mask-size: 7.5rem 7.5rem;
-    mask-repeat: repeat;
-    mask-position: center top;
-  }
-
-  [data-pattern="grid"] .kit-pattern {
-    display: block;
-    background-image:
-      linear-gradient(to right, color-mix(in srgb, var(--foreground) 7%, transparent) 1px, transparent 1px),
-      linear-gradient(to bottom, color-mix(in srgb, var(--foreground) 7%, transparent) 1px, transparent 1px);
-    background-size: 7.5rem 7.5rem;
-    mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%);
-  }
 }
 
 [data-section="footer"] footer > div > :first-child .font-semibold {
@@ -331,7 +312,7 @@ footer[data-section="footer"] > div {
   }
 }
 
-/* Highlight marker text reveal (see kit/MarkerText): hidden until the bars are in place */
+/* Highlight marker text reveal */
 [data-highlight-marker-reveal] {
   visibility: hidden;
 }
@@ -339,7 +320,6 @@ footer[data-section="footer"] > div {
 [data-highlight-marker-reveal] .highlight-marker-line {
   width: auto;
   display: inline-block !important;
-  /* Extra room below so the bar also covers descenders (y, g, p), pulled back so layout doesn't move */
   margin: -0.055em 0 -0.205em;
   padding-bottom: 0.15em;
 }
@@ -351,7 +331,6 @@ footer[data-section="footer"] > div {
   pointer-events: none;
 }
 
-/* Platinum gradient lettering for the main headings; applied per split line so each line keeps the sheen */
 .text-platinum,
 .text-platinum .highlight-marker-line {
   background-image: linear-gradient(100deg, #9a9ea5 0%, #f4f4f5 30%, #ffffff 45%, #c9ccd1 62%, #eeeff0 80%, #a3a7ad 100%);
