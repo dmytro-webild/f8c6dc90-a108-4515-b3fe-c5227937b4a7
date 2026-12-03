@@ -683,9 +683,7 @@ const HeroScreenWell = ({ brand, screens, intro, chapters, length = 7, scrollHin
           </div>
         </div>
 
-        <div ref={hudRef} className="pointer-events-none invisible absolute inset-x-0 top-0 flex opacity-0 items-start p-6 md:p-8 text-white">
-          <p className="text-sm font-medium tracking-tight">{brand}</p>
-        </div>
+        <div ref={hudRef} className="pointer-events-none invisible absolute inset-x-0 top-0 flex opacity-0 items-start p-6 md:p-8 text-white" />
 
         <div ref={introRef} className="pointer-events-none invisible absolute inset-0 flex opacity-0 flex-col items-center justify-center gap-5 px-6 text-center text-white">
           <MarkerText as="h1" trigger="manual" className="text-platinum font-(family-name:--font-heading) text-[clamp(3.75rem,17vw,9rem)] md:text-[clamp(3rem,9vw,9rem)] leading-[0.9] tracking-tight [filter:drop-shadow(0_10px_40px_rgba(0,0,0,0.65))]">{intro.title}</MarkerText>
