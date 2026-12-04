@@ -7,37 +7,38 @@
   --breakpoint-lg: 55rem;
 }
 
+/* webild:theme-ai */
 :root {
-  --primary-cta: #1A1A1A;
-  --primary-cta-text: #FFFFFF;
-  --secondary-cta: #F3F4F6;
-  --secondary-cta-text: #1A1A1A;
+  --primary-cta: #15479c;
+  --primary-cta-text: #f5faff;
+  --secondary-cta: #ffffff;
+  --secondary-cta-text: #001122;
   --background-accent: #D9534F;
 
-  --background: #FFFFFF;
-  --foreground: #1A1A1A;
-  --card: #F9FAFB;
-  --card-foreground: #1A1A1A;
-  --popover: #FFFFFF;
-  --popover-foreground: #1A1A1A;
+  --background: #f5faff;
+  --foreground: #001122;
+  --card: #ffffff;
+  --card-foreground: #001122;
+  --popover: #f5faff;
+  --popover-foreground: #001122;
   --primary: var(--primary-cta);
   --primary-foreground: var(--primary-cta-text);
   --secondary: var(--secondary-cta);
   --secondary-foreground: var(--secondary-cta-text);
-  --muted: #F3F4F6;
-  --muted-foreground: #6B7280;
-  --accent: #D9534F;
-  --accent-foreground: #ffffff;
-  --deep: #111111;
-  --deep-foreground: #ffffff;
+  --muted: #e9eff5;
+  --muted-foreground: #5b6a78;
+  --accent: #a8cce8;
+  --accent-foreground: #505256;
+  --deep: #000818;
+  --deep-foreground: #f5faff;
   --destructive: #D9534F;
-  --destructive-foreground: #ffffff;
-  --border: #E5E7EB;
-  --input: #D1D5DB;
-  --ring: #D9534F;
-  --tint-1: #6B7280;
-  --tint-2: #9CA3AF;
-  --tint-3: #E5E7EB;
+  --destructive-foreground: #161616;
+  --border: #dbe1e8;
+  --input: #c7cfd7;
+  --ring: #a8cce8;
+  --tint-1: #5b6a78;
+  --tint-2: #909ca7;
+  --tint-3: #dbe1e8;
 
   --font-heading: "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-body: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -284,16 +285,16 @@ footer[data-section="footer"] > div {
 [data-tone="deep"] {
   --background: var(--deep);
   --foreground: var(--deep-foreground);
-  --card: color-mix(in srgb, var(--deep-foreground) 8%, var(--deep));
+  --card: #ffffff;
   --card-foreground: var(--deep-foreground);
   --primary: var(--deep-foreground);
   --primary-foreground: var(--deep);
   --secondary: color-mix(in srgb, var(--deep-foreground) 10%, var(--deep));
   --secondary-foreground: var(--deep-foreground);
-  --muted: color-mix(in srgb, var(--deep-foreground) 8%, var(--deep));
-  --muted-foreground: color-mix(in srgb, var(--deep-foreground) 62%, var(--deep));
-  --border: color-mix(in srgb, var(--deep-foreground) 16%, var(--deep));
-  --input: color-mix(in srgb, var(--deep-foreground) 30%, var(--deep));
+  --muted: #e9eff5;
+  --muted-foreground: #5b6a78;
+  --border: #dbe1e8;
+  --input: #c7cfd7;
   --ring: var(--deep-foreground);
   background-color: var(--background);
   color: var(--foreground);
