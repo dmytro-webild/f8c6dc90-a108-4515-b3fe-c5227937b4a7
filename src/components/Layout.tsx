@@ -87,7 +87,7 @@ export default function Layout() {
           {/* Brand Logo - Clean, bold wordmark (Prepared for image logo swap) */}
           <a href="#hero" className="flex items-center gap-2 group">
             {/* To swap with an image logo file, replace the text span below with:
-                <img src="/logo.svg" alt="Solid Rock Design" className="h-7 w-auto" />
+                <img src="https://img.b2bpic.net/free-photo/young-creative-people-working-together-with-laptop-group-cool-guys-working-new-project-while-spending-time-modern-office_574295-5685.jpg" alt="Young creative people working together with laptop Group of cool guys working on new project while spending time in mode" className="h-7 w-auto" />
             */}
             <span className="font-heading font-extrabold text-xl md:text-2xl tracking-tight text-foreground group-hover:text-accent transition-colors">
               Solid Rock Design
@@ -140,7 +140,7 @@ export default function Layout() {
                   className="flex items-center gap-2 group"
                 >
                   {/* To swap with an image logo file:
-                      <img src="/logo.svg" alt="Solid Rock Design" className="h-7 w-auto" />
+                      <img src="https://img.b2bpic.net/free-photo/laptop-wooden-cubes-arrangement_23-2149386331.jpg" alt="Laptop and wooden cubes arrangement" className="h-7 w-auto" />
                   */}
                   <span className="font-heading font-extrabold text-xl tracking-tight text-foreground group-hover:text-accent transition-colors">
                     Solid Rock Design
