@@ -9,36 +9,36 @@
 
 /* webild:theme-ai */
 :root {
-  --primary-cta: #ffffff;
-  --primary-cta-text: #030128;
-  --secondary-cta: #131136;
-  --secondary-cta-text: #d5d4f6;
+  --primary-cta: #15479c;
+  --primary-cta-text: #f5faff;
+  --secondary-cta: #ffffff;
+  --secondary-cta-text: #001122;
   --background-accent: #D9534F;
 
-  --background: #030128;
-  --foreground: #ffffff;
-  --card: #241f48;
-  --card-foreground: #ffffff;
-  --popover: #030128;
-  --popover-foreground: #ffffff;
+  --background: #f5faff;
+  --foreground: #001122;
+  --card: #ffffff;
+  --card-foreground: #001122;
+  --popover: #f5faff;
+  --popover-foreground: #001122;
   --primary: var(--primary-cta);
   --primary-foreground: var(--primary-cta-text);
   --secondary: var(--secondary-cta);
   --secondary-foreground: var(--secondary-cta-text);
-  --muted: #060830;
-  --muted-foreground: #928972;
-  --accent: #44358a;
-  --accent-foreground: #b6af9d;
-  --deep: #ffffff;
-  --deep-foreground: #030128;
+  --muted: #eaeff5;
+  --muted-foreground: #5b6a78;
+  --accent: #a8cce8;
+  --accent-foreground: #394a5a;
+  --deep: #001122;
+  --deep-foreground: #f5faff;
   --destructive: #D9534F;
   --destructive-foreground: #161616;
-  --border: #0f143b;
-  --input: #1c2449;
-  --ring: #44358a;
-  --tint-1: #928972;
-  --tint-2: #4b5472;
-  --tint-3: #0f143b;
+  --border: #dbe1e8;
+  --input: #c7cfd7;
+  --ring: #a8cce8;
+  --tint-1: #5b6a78;
+  --tint-2: #909ca7;
+  --tint-3: #dbe1e8;
 
   --font-heading: "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-body: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -285,16 +285,16 @@ footer[data-section="footer"] > div {
 [data-tone="deep"] {
   --background: var(--deep);
   --foreground: var(--deep-foreground);
-  --card: #241f48;
+  --card: #ffffff;
   --card-foreground: var(--deep-foreground);
   --primary: var(--deep-foreground);
   --primary-foreground: var(--deep);
   --secondary: color-mix(in srgb, var(--deep-foreground) 10%, var(--deep));
   --secondary-foreground: var(--deep-foreground);
-  --muted: #060830;
-  --muted-foreground: #928972;
-  --border: #0f143b;
-  --input: #1c2449;
+  --muted: #eaeff5;
+  --muted-foreground: #5b6a78;
+  --border: #dbe1e8;
+  --input: #c7cfd7;
   --ring: var(--deep-foreground);
   background-color: var(--background);
   color: var(--foreground);
