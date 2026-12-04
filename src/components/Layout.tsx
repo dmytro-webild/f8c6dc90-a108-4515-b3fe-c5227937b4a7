@@ -77,8 +77,8 @@ export default function Layout() {
           isHeaderShown
             ? `translate-y-0 opacity-100 ${
                 scrolled
-                  ? "bg-background/95 backdrop-blur-md border-b border-border shadow-md text-foreground"
-                  : "bg-background/80 backdrop-blur-md border-b border-border/40 text-foreground"
+                  ? "bg-[#012F49]/95 backdrop-blur-md border-b border-white/10 shadow-lg text-white"
+                  : "bg-[#012F49]/90 backdrop-blur-md border-b border-white/10 text-white"
               }`
             : "-translate-y-full opacity-0 pointer-events-none"
         }`}
@@ -89,7 +89,7 @@ export default function Layout() {
             {/* To swap with an image logo file, replace the text span below with:
                 <img src="https://img.b2bpic.net/free-photo/young-creative-people-working-together-with-laptop-group-cool-guys-working-new-project-while-spending-time-modern-office_574295-5685.jpg" alt="Young creative people working together with laptop Group of cool guys working on new project while spending time in mode" className="h-7 w-auto" />
             */}
-            <span className="font-heading font-extrabold text-xl md:text-2xl tracking-tight text-foreground group-hover:text-accent transition-colors">
+            <span className="font-heading font-extrabold text-xl md:text-2xl tracking-tight text-white group-hover:text-accent transition-colors">
               Solid Rock Design
             </span>
           </a>
@@ -98,7 +98,7 @@ export default function Layout() {
           <button
             type="button"
             onClick={() => setMenuOpen(true)}
-            className="inline-flex items-center gap-2.5 rounded-full border border-border/80 bg-background/80 px-4 py-2 text-sm font-semibold text-foreground hover:bg-accent hover:text-accent-foreground hover:border-accent transition-all duration-200 shadow-sm cursor-pointer"
+            className="inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white hover:bg-accent hover:text-white hover:border-accent transition-all duration-200 shadow-sm cursor-pointer"
             aria-label="Open Navigation Menu"
             aria-expanded={menuOpen}
           >
