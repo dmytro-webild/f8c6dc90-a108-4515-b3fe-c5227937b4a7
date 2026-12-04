@@ -122,7 +122,7 @@ export default function Layout() {
                   SR
                 </span>
                 <span className="font-bold text-xl tracking-tight text-white">
-                  SOLID ROCK DESIGN LLC
+                  SOLID ROCK DESIGN   LLC
                 </span>
               </div>
               <p className="max-w-md text-sm text-white/70 leading-relaxed">
