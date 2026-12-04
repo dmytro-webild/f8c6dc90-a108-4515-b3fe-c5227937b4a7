@@ -249,7 +249,7 @@ export default function HomePage() {
           label="Free Strategy Call"
           title="Let's Scale Your Business"
           description="Book a complimentary 30-minute strategy call to discuss custom web design, brand identity, or AI workflow automation."
-          email="hello@solidrockdesign.com"
+          email="hello@solidrockdesign.org"
           cta={{
             text: "Book Strategy Call",
             href: "#contact"
